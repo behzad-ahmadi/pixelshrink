@@ -35,6 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Content, guide navigation and structured data updated on this date.
   // Keep this explicit; a build alone should not refresh lastmod.
   const recentUpdate = new Date("2026-11-08T00:00:00Z");
+  const seoUpdate = new Date("2026-11-28T00:00:00Z");
+  const seoPaths = new Set(["/crop-image", "/compress-image-to-50kb", "/guides", "/guides/reduce-image-resolution", "/guides/reduce-image-size-without-losing-quality"]);
   const recentPaths = new Set([
     "/",
     "/convert-image",
@@ -42,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CONVERT_PAIRS.map((pair) => pair.href),
     ...LEGAL_PATHS.map((entry) => entry.path),
   ]);
-  const lastModified = (path: string) => recentPaths.has(path)
+  const lastModified = (path: string) => seoPaths.has(path) ? seoUpdate : recentPaths.has(path)
     ? recentUpdate
     : UPDATED_PATHS.has(path) ? contentUpdate : previousUpdate;
   return [

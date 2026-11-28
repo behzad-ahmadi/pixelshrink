@@ -27,7 +27,7 @@ const FAQS = [
   {
     question: "Does cropping reduce image quality?",
     answer:
-      "Cropping itself is lossless — it keeps the selected pixels exactly as they were. Quality only changes at export when JPEG or WebP re-encodes the crop; at 90%+ quality that re-encode is visually transparent. PNG export is fully lossless. The main effect is resolution: a tight crop has fewer pixels, so don't crop a tiny area and expect a large sharp print.",
+      "Cropping removes the pixels outside your selection. PNG preserves the selected pixel data without lossy compression; JPEG and WebP exports re-encode it and can introduce artifacts. A tight crop also leaves fewer pixels for a large display or print, so compare the result and keep the original.",
   },
   {
     question: "Can I crop a passport or ID photo here?",
@@ -70,6 +70,8 @@ export default function CropImagePage() {
         relatedExclude="/crop-image"
         guide={
           <>
+            <h2>Crop a photo to 1:1 or 16:9</h2>
+            <p>For a square image, select 1:1, then move the crop box until the subject fits. For a widescreen image, select 16:9 and adjust the frame in the preview. Download the crop and use the <Link href="/resize-image">image resizer</Link> if the destination also requires specific pixel dimensions. Cropping changes the frame; it does not stretch the photo to fill a different shape.</p>
             <h2>Cropping is composition, not correction</h2>
             <p>
               Beginners treat cropping as damage control — salvaging a tilted horizon or an accidental

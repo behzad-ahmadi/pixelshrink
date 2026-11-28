@@ -1,5 +1,14 @@
 export const GUIDES = [
   {
+    "slug": "reduce-image-resolution",
+    "title": "How to reduce image resolution and pixel dimensions",
+    "tool": "/resize-image",
+    "keyword": "reduce image resolution",
+    "intro": "To reduce image resolution, lower its width and height in pixels. This is different from compressing the file to fewer kilobytes: an image can have the same dimensions but a smaller file size after compression.",
+    "example": "A 4000 by 3000 photo resized to 2000 by 1500 keeps its 4:3 shape and has one quarter as many pixels. It may need fewer bytes, but the final file size also depends on format, image detail and quality settings.",
+    "workflow": "Open the resizer and load the original. Keep the aspect ratio locked, enter the width or height required by the destination, choose an accepted format and save. Inspect the output at its intended display size; downscaling discards detail and cannot be reversed by enlarging the result."
+  },
+  {
     "slug": "resize-and-compress-images",
     "title": "Resize and compress images for upload",
     "tool": "/compress-image",

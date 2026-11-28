@@ -61,12 +61,12 @@ const GUIDE_FAQS = [
   {
     question: "How much can I shrink an image without visible loss?",
     answer:
-      "For photos, lowering JPEG or WebP quality to 80–85% typically cuts 50–70% of the bytes with no difference at normal viewing distance. Resizing oversized dimensions can cut another 50% or more on top of that.",
+      "There is no fixed saving: it depends on the source, format, dimensions and encoder. Start around 80–85% for JPEG or WebP, compare with the original at the intended display size, and adjust until the trade-off is acceptable.",
   },
   {
     question: "Which format gives the smallest file?",
     answer:
-      "WebP is usually smallest for photos at matched quality — about 25–35% smaller than JPEG. For screenshots with flat colors, JPEG at 85% beats PNG by a wide margin; PNG is only worth it when you need transparency or lossless edges.",
+      "It depends on the image and settings. Compare JPEG and WebP for photos; PNG can be a better choice for sharp text, flat graphics or transparency. Check accepted formats and compare actual exports.",
   },
   {
     question: "Why does my image look bad after compressing?",
@@ -99,8 +99,10 @@ export default function ReduceImageSizeGuidePage() {
         <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
           Oversized images slow down pages, bounce off upload forms, and clog
           inboxes. This guide shows a repeatable workflow — format, quality,
-          dimensions, then exact KB targets — that shrinks almost any image with
-          no visible difference. Every step works with the free tools on this
+          dimensions, then file-size targets — to help you reduce a photo&apos;s
+          file size while keeping it looking good at its intended display size.
+          Lossy compression and downscaling can remove detail, so compare the
+          result with the original. The free tools on this
           site, processed privately in your browser.
         </p>
         <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -109,6 +111,17 @@ export default function ReduceImageSizeGuidePage() {
           setting or KB target in the same run.
         </p>
       </header>
+
+      <section className="mt-8 rounded-2xl border border-slate-200 p-5 dark:border-slate-700">
+        <h2 className="text-lg font-bold">A quick way to make a photo smaller</h2>
+        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
+          <li>Check whether the limit is in pixels, KB, or both, and which formats are accepted.</li>
+          <li>Start with the original, crop unnecessary edges and resize only if the dimensions are larger than needed.</li>
+          <li>Choose JPEG for a compatible photo or compare WebP for web use. Begin around 85% quality and inspect the downloaded result.</li>
+          <li>For an upload limit, try the <Link href="/compress-image-to-50kb" className="text-blue-700 underline dark:text-blue-400">50KB compressor</Link> or <Link href="/compress-image-to-100kb" className="text-blue-700 underline dark:text-blue-400">100KB compressor</Link>; check size, dimensions and legibility before submitting.</li>
+        </ol>
+        <p className="mt-3 text-sm">Need fewer pixels rather than fewer bytes? See <Link href="/guides/reduce-image-resolution" className="text-blue-700 underline dark:text-blue-400">how to reduce image resolution</Link>.</p>
+      </section>
 
       <nav aria-label="Guide contents" className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:bg-slate-900 dark:border-slate-700">
         <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">In this guide</p>

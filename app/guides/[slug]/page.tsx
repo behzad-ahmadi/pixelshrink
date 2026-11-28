@@ -25,6 +25,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   return <article className="guide mx-auto max-w-3xl px-4 py-12">
     <Breadcrumbs items={[{ label: "Guides", href: "/guides" }, { label: guide.title }]} />
     <h1>{guide.title}</h1><p>{guide.intro}</p>
+    {slug === "reduce-image-resolution" && <section>
+      <h2>Pixels, file size and print resolution</h2>
+      <p>Width and height describe the pixel grid. KB or MB describe the encoded file size. DPI or PPI describes how those pixels map to a physical print size; changing a print-density label alone does not add image detail. Check whether your destination specifies pixels, a file-size limit, or a print size.</p>
+      <h2>How to reduce pixel size without stretching</h2>
+      <ol><li>Choose the maximum width and height the destination needs.</li><li>Use the <Link href="/resize-image">image resizer</Link> with aspect ratio locked and enter one dimension.</li><li>For a different shape, <Link href="/crop-image">crop the image</Link> first, then resize it.</li><li>Download and inspect the result. If it is still too large in KB, use the <Link href="/compress-image">resize and compress tool</Link> and check both requirements again.</li></ol>
+      <p>Keep the original. Smaller dimensions remove pixels even when the result looks unchanged at a smaller display size. Text and fine details deserve a close check before submission.</p>
+    </section>}
     <ArticleAccordion title="Practical example and workflow"><h2>Practical example</h2><p>{guide.example}</p>
     <h2>Workflow and checks</h2><p>{guide.workflow}</p>
     <p><Link href={guide.tool}>Open the matching image tool</Link></p>

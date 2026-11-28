@@ -7,7 +7,7 @@ import ToolShell from "@/components/ToolShell";
 import { buildMetadata, canonical } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Compress Image to 50KB — Resume & ID Uploads",
+  title: "Compress Image to 50KB — Photo & ID Uploads",
   description:
     "Hit a 50KB upload limit for resumes, ID proofs & signatures. Free exact-size compression that runs privately in-browser.",
   path: "/compress-image-to-50kb",
@@ -17,7 +17,7 @@ const FAQS = [
   {
     question: "What kinds of uploads require 50KB?",
     answer:
-      "Job portals, scholarship applications, and identity-verification flows commonly cap resume photos, ID scans, and signatures at 50KB. It is large enough for a recognizable 800×800 portrait at decent quality, yet small enough to keep application databases fast. If your portal says 50KB, this locked target mode guarantees the output fits.",
+      "Some job portals and application forms set a 50KB limit for photos or signatures. The tool tries to fit that budget; inspect its result and file size, and check that the destination also accepts the format and dimensions.",
   },
   {
     question: "How does the exact 50KB targeting work?",
@@ -27,12 +27,12 @@ const FAQS = [
   {
     question: "Will my resume photo still look professional at 50KB?",
     answer:
-      "Yes. 50KB buys roughly 500,000–800,000 pixels at good quality — an 800×800 headshot, for example. At LinkedIn display sizes (a few hundred pixels), the compression is essentially invisible. Keep the original framing tight and well-lit, and the compressed version will look sharp.",
+      "A well-lit portrait with a simple background can work, but quality depends on the image and the required dimensions. Check the face and fine details in the downloaded file at its intended size.",
   },
   {
     question: "JPEG, PNG, or WebP for job portals?",
     answer:
-      "Always JPEG for third-party portals, HR systems, and government sites — they universally accept .jpg and frequently reject anything else. WebP is technically smaller, but compatibility beats efficiency when someone else's software parses your file. Reserve WebP for assets on websites you control.",
+      "Check the portal's accepted formats first. JPEG is widely supported for photographs; WebP or PNG may be accepted by some destinations. Changing an extension alone does not convert the file.",
   },
   {
     question: "Can I compress a scanned PDF or document photo to 50KB?",
@@ -55,7 +55,7 @@ const JSON_LD = {
   operatingSystem: "Any",
   offers: { "@type": "Offer", price: "0" },
   description:
-    "Free in-browser tool that fits any image under an exact 50KB budget for resumes, ID proofs, and signatures.",
+    "Free in-browser image compressor with a 50KB target for photos, ID images, and signatures.",
 };
 
 export default function CompressTo50KBPage() {
@@ -66,92 +66,17 @@ export default function CompressTo50KBPage() {
       </div>
       <ToolShell
         title="Compress Image to 50KB"
-        intro="Hit a 50KB upload limit for resumes, ID proofs, and signatures. The engine finds the highest quality that fits — free and fully private."
+        intro="Hit a 50KB upload limit for resumes, ID proofs, and signatures. Choose an accepted format, then check the result and file size — free and private."
         relatedExclude="/compress-image-to-50kb"
         guide={
           <>
-            <h2>The 50KB limit: where job applications live or die</h2>
-            <p>
-              Fifty kilobytes is the unofficial standard of the application economy. Job portals, scholarship
-              boards, background-verification vendors, and university admissions systems converged on it
-              because it sits at a humane equilibrium: small enough that a million applicants&apos; photos fit
-              in fifty gigabytes of database storage, large enough that a headshot still looks like the
-              person. Understanding that equilibrium changes how you approach the limit. Unlike the brutal
-              20KB tier, 50KB does not demand sacrifice — a well-framed 800 × 800 portrait compresses to
-              50KB at quality levels where artifacts are invisible on any screen that will display it. The
-              applicants who struggle at 50KB are almost never fighting the limit itself; they are fighting
-              avoidable waste — uncropped backgrounds, multi-megapixel sources uploaded raw, or PNG screenshots
-              where JPEG belongs. Fix the waste and the limit becomes generous.
-            </p>
-            <h2>Anatomy of a perfect resume photo at 50KB</h2>
-            <p>
-              Recruiters spend seconds on each photo, and compression artifacts register subconsciously as
-              carelessness — blocky skin or ringing around your collar reads as a bad scan even when the
-              hiring manager cannot name the cause. The defense starts before compression. Shoot against a
-              plain light background in soft daylight, frame head-and-shoulders with the face filling a third
-              of the frame, and keep the camera at eye level. Export or crop to roughly 600–800 pixels square:
-              larger only wastes the byte budget on pixels LinkedIn and applicant-tracking systems will
-              downsample anyway. Then run the 50KB target in JPEG mode. The engine will typically land in the
-              75–88% quality band, where a portrait is visually indistinguishable from the original at display
-              size. Inspect the result at 100% zoom focusing on eyes, teeth, and fabric texture — if those
-              survive, the photo is submission-ready. Save the compressed copy with a clear filename like
-              firstname-lastname-photo.jpg so it is unmistakable in your uploads folder.
-            </p>
-            <h2>ID proofs and document scans: text is the enemy of bytes</h2>
-            <p>
-              Photographs of PAN cards, driver&apos;s licenses, passports, and certificates behave very
-              differently from portraits under compression. Smooth photo regions shrink happily, but tiny
-              printed text, guilloche patterns, holograms, and card edges are high-frequency chaos that
-              devours bytes. A tilted phone photo of an ID on a wooden desk is the worst of all worlds: the
-              encoder spends your 50KB describing wood grain and shadows instead of the document. The fix is
-              physical, not digital. Place the document on a flat dark contrasting surface, light it evenly
-              from both sides to kill shadows, hold the phone parallel to the surface, and fill the frame —
-              the card should occupy 80%+ of the pixels. Crop to the card edges before compressing. These
-              steps routinely cut the required bytes in half, which the target engine converts directly into
-              higher text legibility at the same 50KB. After compressing, zoom to the smallest print — card
-              numbers, expiry dates, microtext — and confirm every character is unambiguous. A verifier who
-              cannot read your ID number rejects the upload regardless of its byte count.
-            </p>
-            <h2>Why JPEG wins every portal submission</h2>
-            <p>
-              It is tempting to reach for WebP or PNG at 50KB, since both can be excellent formats. Resist it
-              for anything another organization ingests. Applicant-tracking systems, university portals, and
-              verification APIs were built over decades around JPEG assumptions: file sniffers that check
-              magic bytes, image pipelines that call decade-old decode libraries, and validation rules
-              written as “extension must be .jpg.” A WebP file, however superior technically, fails these
-              checks and produces the most maddening rejection of all — a file that is valid, small, and
-              beautiful, refused for its container. PNG passes validation but wastes the budget: a lossless
-              photo scan at 50KB must be tiny in dimensions to fit, while the same budget as JPEG buys triple
-              the pixels. The hierarchy is clear: JPEG for submissions, WebP for your own site, PNG only for
-              graphics with transparency or razor text that JPEG would smear.
-            </p>
-            <h2>Batch strategy for multi-document applications</h2>
-            <p>
-              Real applications rarely need one file — a typical packet is a photo, a signature, and two or
-              three ID proofs, each with its own 50KB cap. Work through them as an assembly line rather than
-              one-offs. First, gather all sources at full quality in one folder. Second, crop each to content
-              — faces tight, documents edge-to-edge, signatures margin-free — before compressing anything,
-              because cropping is the highest-leverage step and it is easier to do consistently in one pass.
-              Third, run each through the 50KB target and rename outputs systematically: photo-50kb.jpg,
-              signature-50kb.jpg, pan-front-50kb.jpg. Fourth, verify every file twice: size under the cap in
-              your file manager, and legibility at full zoom. Finally, keep the whole packet in one folder
-              with the application reference number until the process concludes — portals lose files, ask for
-              re-uploads, and question submissions months later. A disciplined packet turns a stressful
-              multi-upload form into ten calm minutes.
-            </p>
-            <h2>When 50KB is not the right target</h2>
-            <p>
-              Not every “compress to 50KB” search means 50KB is correct. If the portal states a range like
-              “20KB–50KB,” aim for the middle, not the ceiling — a 35KB file clears validation with margin
-              against kilobyte-rounding quirks. If the portal caps dimensions too (say 413 × 531 pixels),
-              resize to those dimensions first; compressing a 3000-pixel photo to 50KB and hoping the portal
-              downsamples it is how applicants end up rejected on technicalities. If the upload is a
-              full-page resume PDF rendered as an image, reconsider: text documents often stay sharper as
-              actual PDFs or as PNG at modest dimensions, since JPEG artifacts attack letterforms first. And
-              if quality inspection ever shows mushy text at 50KB, the answer is a tighter crop or a cleaner
-              source photo — never a different compressor. The math of 50KB is fixed; the only variables are
-              how many pixels you ask it to describe and how much noise you leave in the frame.
-            </p>
+            <h2>How to convert a photo to under 50KB</h2>
+            <ol><li>Choose an image and check the upload form&apos;s format and pixel requirements.</li><li>Use the preset 50KB target and select an accepted output format.</li><li>Process and download the result, then check its size and readability. If the form requires less than 50KB or a different definition of KB, leave a margin using the <Link href="/compress-image">custom target tool</Link>.</li></ol>
+            <p>The tool reduces file size; it does not guarantee an exact minimum size or increase a smaller file to 50KB. For fixed pixel requirements, check the output dimensions as well.</p>
+            <h2>Keep a 50KB photo or document readable</h2>
+            <p>Start with a clear original. Crop unnecessary background without removing required document edges, and use the dimensions and format specified by the destination. A detailed scan or small text may lose legibility at a tight file-size limit. Inspect the downloaded image at full size, especially names, numbers and signatures, and keep the original.</p>
+            <h2>If the upload is rejected</h2>
+            <p>Check the actual file size, accepted format and pixel dimensions. Some forms require a minimum as well as a maximum size or interpret KB differently. If the limit is strict, aim below it. A PDF is a different file type: this tool works with images, so follow the portal&apos;s instructions if a PDF is required.</p>
             <p>
               Need a different limit? Open <Link href="/compress-image">resize and compress image online free</Link>{" "}
               to choose your own file-size budget and optional width and height in one run. Keep the
