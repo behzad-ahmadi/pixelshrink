@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND, TAGLINE, TOOLS, CONVERT_PAIRS, CONTACT_EMAIL } from "@/lib/site";
+import { BRAND, TAGLINE, TOOLS, CONVERT_PAIRS, CONTACT_EMAIL, CONTACT_TELEGRAM } from "@/lib/site";
 
 /** Footer with tool links, resources, and legal. */
 export default function SiteFooter() {
@@ -18,6 +18,11 @@ export default function SiteFooter() {
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
             <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-blue-700 hover:underline dark:hover:text-blue-300">
               {CONTACT_EMAIL}
+            </a>
+          </p>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            <a href={CONTACT_TELEGRAM} className="hover:text-blue-700 hover:underline dark:hover:text-blue-300">
+              Contact us on Telegram
             </a>
           </p>
           <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">

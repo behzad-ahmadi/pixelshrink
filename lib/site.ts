@@ -4,6 +4,7 @@ export const BRAND = 'PixelShrink'
 export const TAGLINE = 'Free image tools that never upload your files.'
 export const SITE_URL = 'https://www.pixelshrink.app'
 export const CONTACT_EMAIL = 'hello@pixelshrink.app'
+export const CONTACT_TELEGRAM = 'https://t.me/b_ahmady'
 
 export interface ToolLink {
   href: string

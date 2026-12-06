@@ -1,11 +1,11 @@
 import ArticleAccordion from "@/components/ArticleAccordion";
-import { buildMetadata, BRAND, CONTACT_EMAIL } from "@/lib/site";
+import { buildMetadata, BRAND, CONTACT_EMAIL, CONTACT_TELEGRAM } from "@/lib/site";
 import ContactForm from "./contact-form";
 
 export const metadata = buildMetadata({
   title: "Contact",
   description:
-    "Contact PixelShrink: report a bug, request a feature, or ask a privacy question. The form opens your email app — no account needed.",
+    "Contact PixelShrink by email or Telegram to report a bug, request a feature, or ask a privacy question.",
   path: "/contact",
 });
 
@@ -41,13 +41,19 @@ export default function ContactPage() {
         documents unless they are essential to the issue, and never send
         passwords. If your question is about advertising or data handling, our
         privacy policy already answers most common questions and is worth a
-        look first. For anything else, the form below is the fastest route —
-        or email us directly at{" "}
+        look first. For anything else, use the form below, email us directly at{" "}
         <a
           className="font-medium text-slate-900 underline dark:text-slate-100"
           href={`mailto:${CONTACT_EMAIL}`}
         >
           {CONTACT_EMAIL}
+        </a>
+        , or{" "}
+        <a
+          className="font-medium text-slate-900 underline dark:text-slate-100"
+          href={CONTACT_TELEGRAM}
+        >
+          contact us on Telegram
         </a>
         .
       </p>
