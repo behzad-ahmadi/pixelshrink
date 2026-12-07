@@ -31,6 +31,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <h2>How to reduce pixel size without stretching</h2>
       <ol><li>Choose the maximum width and height the destination needs.</li><li>Use the <Link href="/resize-image">image resizer</Link> with aspect ratio locked and enter one dimension.</li><li>For a different shape, <Link href="/crop-image">crop the image</Link> first, then resize it.</li><li>Download and inspect the result. If it is still too large in KB, use the <Link href="/compress-image">resize and compress tool</Link> and check both requirements again.</li></ol>
       <p>Keep the original. Smaller dimensions remove pixels even when the result looks unchanged at a smaller display size. Text and fine details deserve a close check before submission.</p>
+      <h2>Calculate the new dimensions</h2>
+      <p>To preserve proportions, multiply both dimensions by the same factor. For example, reducing a 4000 × 3000 image to 1600 pixels wide uses a factor of 1600 ÷ 4000 = 0.4. The corresponding height is 3000 × 0.4 = 1200 pixels, so the result is 1600 × 1200. With aspect ratio locked, the resizer calculates the second dimension for you.</p>
+      <p>If a destination specifies maximum dimensions of 1600 × 900, a 4:3 image cannot fill that rectangle without cropping. To fit the whole image inside it, use 1200 × 900. To fill the rectangle instead, crop to 16:9 first and then resize to 1600 × 900.</p>
+      <h2>What if the file is still too large?</h2>
+      <p>Fewer pixels often help, but they do not guarantee a particular file size. Image detail, format and compression settings also affect the result. If the dimensions already meet the requirement, try a lower JPEG or WebP quality setting and check the downloaded file. For a strict upload cap, use a <Link href="/compress-image-to-50kb">50KB target</Link> or another appropriate limit, then verify that the output still meets any minimum dimension and readability requirements.</p>
+      <h2>Can you reduce resolution without losing quality?</h2>
+      <p>Downscaling permanently discards pixels, but the difference may be hard to see at the intended display size. Compare the original and the result at that size, and inspect important text and faces. Keep the full-resolution original for printing, future crops or larger displays.</p>
     </section>}
     <ArticleAccordion title="Practical example and workflow"><h2>Practical example</h2><p>{guide.example}</p>
     <h2>Workflow and checks</h2><p>{guide.workflow}</p>

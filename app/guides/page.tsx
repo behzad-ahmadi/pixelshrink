@@ -18,13 +18,14 @@ export default function GuidesPage() {
         <ul>
           <li>If the shape is wrong, <Link href="/guides/crop-image-aspect-ratio">crop to the required aspect ratio</Link>.</li>
           <li>If the dimensions are too large, <Link href="/guides/resize-image-without-stretching">resize without stretching</Link>.</li>
+          <li>For a pixel limit, learn <Link href="/guides/reduce-image-resolution">how to reduce image resolution</Link> and calculate proportional dimensions.</li>
           <li>If the file still exceeds the limit, <Link href="/guides/resize-and-compress-images">compress the finished image</Link>.</li>
           <li>If the file will not open or its format is rejected, <Link href="/guides/choose-image-format">choose a compatible format</Link> before converting.</li>
         </ul>
         <p>Keep the original and check the downloaded copy before you submit it. You do not need to use every tool for every picture.</p>
       </ArticleAccordion>
     {GUIDES.map((guide) => <ArticleAccordion key={guide.slug} title={guide.title} id={guide.slug}>
-      <p><Link href={`/guides/${guide.slug}`}>Read the full guide</Link></p><p>{guide.intro}</p>
+      <p><Link href={`/guides/${guide.slug}`}>Read: {guide.title}</Link></p><p>{guide.intro}</p>
       <p><Link href={guide.tool}>Try the matching image tool</Link></p>
       <p>Next: <Link href="#resize-image-without-stretching">check pixel dimensions</Link>, <Link href="#choose-image-format">choose a compatible format</Link>, or <Link href="#image-compression-quality-settings">adjust compression quality</Link>.</p>
     </ArticleAccordion>)}

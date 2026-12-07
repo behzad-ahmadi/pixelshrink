@@ -3,12 +3,12 @@ import FirstFoldPromo from "@/components/FirstFoldPromo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, Faq } from "@/components/page-bits";
-import { BRAND, SITE_URL, buildMetadata, canonical } from "@/lib/site";
+import { BRAND, buildMetadata } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Reduce Image Size Without Losing Quality (Guide)",
   description:
-    "Learn to shrink images without visible quality loss: formats, quality, resizing & exact-KB targets. Free tools included.",
+    "Learn how to reduce photo file size while preserving visible quality. Compare formats, resize dimensions, and meet upload limits with free private tools.",
   path: "/guides/reduce-image-size-without-losing-quality",
 });
 
@@ -32,7 +32,7 @@ const HOW_TO_JSON_LD = {
     {
       "@type": "HowToStep",
       name: "Pick the right output format",
-      text: "Use JPEG for photos, PNG only when you need transparency or pixel-perfect graphics, and WebP when you want the smallest file for modern browsers.",
+      text: "Compare JPEG and WebP for photos, and consider PNG for transparency or sharp graphics. Check which formats the destination accepts.",
     },
     {
       "@type": "HowToStep",
@@ -97,13 +97,12 @@ export default function ReduceImageSizeGuidePage() {
           How to reduce image size without losing quality
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          Oversized images slow down pages, bounce off upload forms, and clog
-          inboxes. This guide shows a repeatable workflow — format, quality,
-          dimensions, then file-size targets — to help you reduce a photo&apos;s
-          file size while keeping it looking good at its intended display size.
-          Lossy compression and downscaling can remove detail, so compare the
-          result with the original. The free tools on this
-          site, processed privately in your browser.
+          To reduce an image&apos;s file size while preserving visible quality,
+          start with the original, choose an accepted format, and adjust compression.
+          If its dimensions are larger than needed, resize it too. Compare the
+          result at its intended display size: lossy compression and downscaling
+          can discard detail. The free tools on this site process images privately
+          in your browser.
         </p>
         <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
           Ready to try it? Open <Link href="/compress-image" className="text-blue-700 hover:underline dark:text-blue-400">resize and compress image online free</Link>{" "}
@@ -121,6 +120,35 @@ export default function ReduceImageSizeGuidePage() {
           <li>For an upload limit, try the <Link href="/compress-image-to-50kb" className="text-blue-700 underline dark:text-blue-400">50KB compressor</Link> or <Link href="/compress-image-to-100kb" className="text-blue-700 underline dark:text-blue-400">100KB compressor</Link>; check size, dimensions and legibility before submitting.</li>
         </ol>
         <p className="mt-3 text-sm">Need fewer pixels rather than fewer bytes? See <Link href="/guides/reduce-image-resolution" className="text-blue-700 underline dark:text-blue-400">how to reduce image resolution</Link>.</p>
+      </section>
+
+      <section className="guide mt-8">
+        <h2>Reduce file size or resize the image?</h2>
+        <p>
+          File size is measured in KB or MB; image dimensions are measured in
+          pixels. A form may require both a maximum file size and a specific
+          width and height. Check each requirement before choosing a method.
+        </p>
+        <h3>Keep the original dimensions</h3>
+        <p>
+          Open the <Link href="/image-compressor">image compressor</Link>, select
+          a JPEG or WebP output accepted by your destination, and use the quality
+          slider. Quality mode keeps the original width and height. Start around
+          80–85%, compress, and compare the downloaded file&apos;s size and visible
+          detail with the original. Savings are not guaranteed, especially when
+          the source is already compressed. A KB target may reduce dimensions, so
+          check the result if exact pixels are required.
+        </p>
+        <h3>Resize an image without visible quality loss</h3>
+        <p>
+          Use the <Link href="/resize-image">image resizer</Link> when you need
+          fewer pixels. Keep the aspect ratio locked, enter the width or height
+          required, and check the other dimension. For example, a 1600 × 900
+          image becomes 800 × 450 at half width. Downscaling removes pixels, but
+          it may look similar at a smaller display size; keep the original for
+          larger displays and printing. For a different shape, crop first rather
+          than stretching. See <Link href="/guides/resize-image-without-stretching">how to resize without stretching</Link>.
+        </p>
       </section>
 
       <nav aria-label="Guide contents" className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:bg-slate-900 dark:border-slate-700">
@@ -165,13 +193,13 @@ export default function ReduceImageSizeGuidePage() {
           tuned exactly for that kind of content. PNG is the right answer only
           when you need transparency or pixel-perfect edges — logos, icons,
           interface screenshots with thin text. WebP is the modern all-rounder:
-          typically 25–35% smaller than JPEG at matched quality, with
-          transparency support included.
+          it supports transparency and can produce smaller files, depending on
+          the image and settings.
         </p>
         <p>
-          Concrete rules of thumb: a photo saved as PNG is almost always a
-          mistake — converting it to JPEG at 85% quality commonly cuts
-          70–90% of the file. A WebP download that an upload form rejects
+          Concrete rules of thumb: a photo saved as PNG is often
+          worth comparing with a JPEG export, although the saving depends on the
+          source and settings. A WebP download that an upload form rejects
           should become a JPEG, not a re-screenshotted PNG. And a graphic with
           transparency that must stay transparent should never become a JPEG,
           which has no alpha channel and will flatten everything onto white. If
@@ -184,39 +212,33 @@ export default function ReduceImageSizeGuidePage() {
 
         <h2 id="quality">3. Step 2 — Find the quality sweet spot</h2>
         <p>
-          The quality slider controls how aggressively the encoder discards
-          detail. At 95–100% you keep nearly everything and save nearly
-          nothing; at 60% and below, blocky artifacts and smeared gradients
-          become obvious. The useful range is narrower than most people expect:
-          start at 85% for JPEG and WebP. Compare the result against the
-          original at full zoom — faces, text overlays, sky gradients — and
-          only then decide whether to go lower. For hero images and product
-          photos, 85–90% is the professional standard. For thumbnails,
-          avatars, and decorative images, 75–80% is usually indistinguishable
-          in context.
+          The quality slider controls how aggressively a lossy encoder discards
+          detail. Start around 85% for JPEG and WebP, then compare the result
+          against the original at the intended display size and at full zoom.
+          Look closely at faces, text overlays and sky gradients. Lower settings
+          may work for a small thumbnail but damage a detailed product photo;
+          slider values and results also vary between encoders.
         </p>
         <p>
           Two subtleties matter. First, always compress from the
           highest-quality original you have. Re-compressing an already
           compressed file compounds artifacts: a photo saved at 70%, then
           re-saved at 70%, looks worse than a single pass at the same setting.
-          Second, PNG has no quality slider because it is lossless — if a PNG
-          is too big, the answer is converting to JPEG or WebP, not hunting
-          for a PNG quality option that does not exist. Open{" "}
+          Second, PNG encoding is lossless. If a PNG is too big, try reducing
+          dimensions or compare another accepted format, while checking whether
+          transparency and sharp text must be preserved. Open{" "}
           <Link href="/compress-image">resize and compress image online free</Link>, set 85%,
           and judge with your own eyes before touching anything else.
         </p>
 
         <h2 id="dimensions">4. Step 3 — Resize dimensions to what you actually need</h2>
         <p>
-          Pixel dimensions multiply file size. Halving both width and height
-          quarters the pixel count, which typically cuts the compressed file to
-          a third or less of its original size — often a bigger saving than any
-          quality adjustment. Yet most images are far larger than their display
+          Pixel dimensions affect file size. Halving both width and height
+          quarters the pixel count, but the resulting bytes depend on the
+          picture, format and settings. Many images are larger than their display
           context: a 4032px phone photo shown at 800px, a 3000px export used as
-          a 400px listing thumbnail. Resizing to the display size is pure waste
-          removal with zero visible cost, because the extra pixels were never
-          rendered in the first place.
+          a 400px listing thumbnail. Consider the display size and pixel density,
+          then compare the result on the devices where it will be viewed.
         </p>
         <p>
           Pick a target from the destination, not from habit. Blog heroes and
@@ -238,9 +260,9 @@ export default function ReduceImageSizeGuidePage() {
           and reject anything over. Guessing with a quality slider wastes
           submissions: too high and the form errors out, too low and your
           scanned signature turns to mush. An exact-target compressor solves
-          this by binary-searching quality (and, if needed, gently scaling
-          dimensions) until the output lands under the limit at the best
-          achievable fidelity.
+          this by searching quality settings and, if needed, reducing dimensions.
+          Some targets cannot be reached with acceptable detail or required
+          dimensions, so check the actual output and any warning before submitting.
         </p>
         <p>
           Use the purpose-built pages for the common thresholds:{" "}
@@ -265,8 +287,8 @@ export default function ReduceImageSizeGuidePage() {
           original and export fresh copies. The second is screenshotting
           instead of converting: photographing pixels with an OS screenshot
           tool throws away resolution and bakes in display scaling, where a
-          proper <Link href="/convert-image">format conversion</Link> preserves
-          every pixel. The third is upscaling: enlarging a 500px image to
+          proper <Link href="/convert-image">format conversion</Link> avoids that
+          screen-capture step, though lossy formats can still discard detail. The third is upscaling: enlarging a 500px image to
           2000px cannot recover detail that was never there, and the blurry
           result compresses poorly too.
         </p>
@@ -284,12 +306,11 @@ export default function ReduceImageSizeGuidePage() {
         <h2 id="workflow">7. The 5-minute workflow, start to finish</h2>
         <p>
           Put it together and the routine takes minutes. First, inspect the
-          file: format, dimensions, byte size. Second, convert to the right
-          format — JPEG for photos, WebP for web delivery, PNG only for
-          transparency. Third, compress at 85% quality and compare against the
-          original at full zoom. Fourth, resize to the display size if the
-          dimensions exceed it. Fifth, if a form demands an exact limit, run
-          the exact-target tool for{" "}
+          file: format, dimensions, byte size. Second, choose an accepted
+          format — JPEG for photos, WebP for web delivery, or PNG when sharp
+          graphics or transparency matter. Third, set the needed dimensions.
+          Fourth, start around 85% quality for JPEG or WebP and compare with the
+          original. Fifth, if a form demands a size limit, try the tool for{" "}
           <Link href="/compress-image-to-20kb">20KB</Link>,{" "}
           <Link href="/compress-image-to-50kb">50KB</Link>, or{" "}
           <Link href="/compress-image-to-100kb">100KB</Link>. Verify faces,
@@ -318,10 +339,6 @@ export default function ReduceImageSizeGuidePage() {
       <Faq items={GUIDE_FAQS} />
       <FirstFoldPromo />
 
-      <p className="mt-8 text-xs text-slate-400 dark:text-slate-500">
-        Source: {SITE_URL}
-        {canonical("/guides/reduce-image-size-without-losing-quality")}
-      </p>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(HOW_TO_JSON_LD) }}
