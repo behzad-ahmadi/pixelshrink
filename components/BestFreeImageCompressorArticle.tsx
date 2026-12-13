@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BRAND, SITE_URL, canonical } from "@/lib/site";
 
@@ -26,7 +25,7 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
         <span className="mt-2 block text-sm">Your image stays in your browser.</span>
       </aside>
       <figure className="my-6">
-        <Image src="/jpeg-quality-comparison.webp" width={728} height={400} unoptimized alt="Portrait of Grace Hopper in U.S. Navy uniform, encoded at JPEG quality 90 on the left and quality 15 on the right." className="w-full rounded-lg" />
+        <img src="/jpeg-quality-comparison.webp" width="728" height="400" alt="Portrait of Grace Hopper in U.S. Navy uniform, encoded at JPEG quality 90 on the left and quality 15 on the right." className="w-full rounded-lg" loading="eager" decoding="sync" />
         <figcaption className="mt-2 text-sm">Grace Hopper, U.S. Navy photograph. Left: JPEG quality 90 (43.9 KiB). Right: quality 15 (7.9 KiB). Both exports use the same pixel dimensions.</figcaption>
       </figure>
       <h2>{"What separates the best free image compressor from a bad one"}</h2>
