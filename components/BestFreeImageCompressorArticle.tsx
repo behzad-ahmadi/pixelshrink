@@ -26,8 +26,8 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
         <span className="mt-2 block text-sm">Your image stays in your browser.</span>
       </aside>
       <figure className="my-6">
-        <Image src="/jpeg-quality-comparison.webp" width={808} height={240} unoptimized alt="The same textile sample encoded as JPEG at quality 90 on the left and quality 45 on the right." className="w-full rounded-lg" />
-        <figcaption className="mt-2 text-sm">JPEG quality 90 (left) and 45 (right) on the same illustrated textile sample.</figcaption>
+        <Image src="/jpeg-quality-comparison.webp" width={728} height={400} unoptimized alt="Portrait of Grace Hopper in U.S. Navy uniform, encoded at JPEG quality 90 on the left and quality 15 on the right." className="w-full rounded-lg" />
+        <figcaption className="mt-2 text-sm">Grace Hopper, U.S. Navy photograph. Left: JPEG quality 90 (43.9 KiB). Right: quality 15 (7.9 KiB). Both exports use the same pixel dimensions.</figcaption>
       </figure>
       <h2>{"What separates the best free image compressor from a bad one"}</h2>
       <p>{"A free compressor passes when it keeps the image usable, tells you where your file goes, exports modern formats, and does not stop working after a handful of images. Failing any one of those four turns a free tool into a paid one in disguise, or into a risk you did not agree to."}</p>
@@ -47,7 +47,7 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
       <h2>{"Why a smaller file is not automatically a better file"}</h2>
       <p>{"A file shrinks for one of two reasons: the compressor threw detail away, or it packed the same detail more efficiently. The first is lossy compression and it can show damage. The second is lossless and it cannot, but it saves less. Neither is better on its own; the content decides."}</p>
       <p>{"Photographs tolerate lossy compression well because they already contain soft gradients and natural noise. Screenshots, tables and line art do not: sharp edges are exactly what lossy encoding handles worst. Logos sit in between, and usually belong in SVG or PNG so they stay crisp at any size."}</p>
-      <p>{"Here is the trade-off on a real file. Take a product photo of a knitted scarf and export it twice, once at quality 90 and once at quality 45. At the width your page displays it, the two versions look nearly identical. Zoom to 100% and the second one has flattened the threads into blocks and turned the shadows into bands. Now resize the original to the display width first and export at quality 80: the knit texture survives and the file is still far lighter than the original. The order of the steps matters as much as the setting. That is the difference between a small file and a good one: reducing image size without losing quality means fixing the width first and choosing the quality second, never the other way round."}</p>
+      <p>{"The portrait above shows the trade-off at the same dimensions. Compare the fine details around the uniform insignia and face. For a smaller display, resize the original to the width you need, then adjust JPEG quality and inspect the result."}</p>
       <h2>{"Compressing in the browser without uploading your photos"}</h2>
       <p>{"The safety question hinges on whether the file leaves your device. Tools that run the encoder inside the browser never transmit the image, so there is nothing to store or leak. Tools that post the image to a server hold it on hardware you do not control, at least during processing, sometimes longer."}</p>
       <p>{"Both models can be legitimate. What is not acceptable is a tool that does the second while implying the first. Two checks settle it without reading marketing lines."}</p>
