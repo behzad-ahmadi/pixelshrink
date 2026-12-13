@@ -8,7 +8,7 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
     headline: title,
     description,
     inLanguage: "en",
-    image: [canonical("/jpeg-quality-comparison.webp")],
+    image: [canonical("/free-image-compressor.webp")],
     mainEntityOfPage: canonical("/guides/best-free-image-compressor"),
     publisher: { "@type": "Organization", name: BRAND, url: SITE_URL },
   };
@@ -18,16 +18,15 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <p>{"The best free image compressor is the one that cuts a file down to the size your page actually needs, keeps the picture sharp at the width it will be displayed, and does it without a watermark, a daily quota, or a quiet upload of your photos to a server you cannot see. Quality and file handling come before speed and extra features."}</p>
       <p>{"Four tests separate a compressor worth keeping from one that costs you more time than it saves. They are quick to run and they do not depend on which tool you happen to open first."}</p>
+      <figure className="my-6">
+        <img src="/free-image-compressor.webp" width="2048" height="1152" alt="A laptop screen showing an image compressor with an original coastal photo beside its compressed version." className="w-full rounded-lg" loading="eager" decoding="sync" />
+      </figure>
       <aside className="my-6 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900">
         <Link href="/image-compressor" className="inline-flex rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white! no-underline! hover:bg-blue-800">
           Compress an image for free
         </Link>
         <span className="mt-2 block text-sm">Your image stays in your browser.</span>
       </aside>
-      <figure className="my-6">
-        <img src="/jpeg-quality-comparison.webp" width="728" height="400" alt="Portrait of Grace Hopper in U.S. Navy uniform, encoded at JPEG quality 90 on the left and quality 15 on the right." className="w-full rounded-lg" loading="eager" decoding="sync" />
-        <figcaption className="mt-2 text-sm">Grace Hopper, U.S. Navy photograph. Left: JPEG quality 90 (43.9 KiB). Right: quality 15 (7.9 KiB). Both exports use the same pixel dimensions.</figcaption>
-      </figure>
       <h2>{"What separates the best free image compressor from a bad one"}</h2>
       <p>{"A free compressor passes when it keeps the image usable, tells you where your file goes, exports modern formats, and does not stop working after a handful of images. Failing any one of those four turns a free tool into a paid one in disguise, or into a risk you did not agree to."}</p>
       <p>{"Quality retention comes first because everything else is pointless without it. The compressor should let you set the quality level and show the result before you commit. File handling is second: the page should say, without hunting, whether the image is processed on your device or sent to a server, and when it is deleted. Format support decides whether you can serve WebP or AVIF at all. The last test is the cap."}</p>
@@ -46,7 +45,7 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
       <h2>{"Why a smaller file is not automatically a better file"}</h2>
       <p>{"A file shrinks for one of two reasons: the compressor threw detail away, or it packed the same detail more efficiently. The first is lossy compression and it can show damage. The second is lossless and it cannot, but it saves less. Neither is better on its own; the content decides."}</p>
       <p>{"Photographs tolerate lossy compression well because they already contain soft gradients and natural noise. Screenshots, tables and line art do not: sharp edges are exactly what lossy encoding handles worst. Logos sit in between, and usually belong in SVG or PNG so they stay crisp at any size."}</p>
-      <p>{"The portrait above shows the trade-off at the same dimensions. Compare the fine details around the uniform insignia and face. For a smaller display, resize the original to the width you need, then adjust JPEG quality and inspect the result."}</p>
+      <p>{"A useful comparison keeps pixel dimensions constant while lowering quality, so any change you see comes from compression rather than resizing. For a smaller display, resize the original to the width you need, then adjust JPEG quality and inspect the result."}</p>
       <h2>{"Compressing in the browser without uploading your photos"}</h2>
       <p>{"The safety question hinges on whether the file leaves your device. Tools that run the encoder inside the browser never transmit the image, so there is nothing to store or leak. Tools that post the image to a server hold it on hardware you do not control, at least during processing, sometimes longer."}</p>
       <p>{"Both models can be legitimate. What is not acceptable is a tool that does the second while implying the first. Two checks settle it without reading marketing lines."}</p>
