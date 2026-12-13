@@ -46,7 +46,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CONVERT_PAIRS.map((pair) => pair.href),
     ...LEGAL_PATHS.map((entry) => entry.path),
   ]);
-  const lastModified = (path: string) => improvedGuides.has(path) ? guideUpdate : seoPaths.has(path) ? seoUpdate : recentPaths.has(path)
+  const comparisonPaths = new Set(["/guides/best-free-image-compressor", "/guides", "/image-compressor"]);
+  const lastModified = (path: string) => comparisonPaths.has(path)
+    ? new Date("2026-12-13T00:00:00Z")
+    : improvedGuides.has(path) ? guideUpdate : seoPaths.has(path) ? seoUpdate : recentPaths.has(path)
     ? recentUpdate
     : UPDATED_PATHS.has(path) ? contentUpdate : previousUpdate;
   return [
