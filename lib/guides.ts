@@ -1,10 +1,10 @@
 export const GUIDES = [
   {
     "slug": "best-free-image-compressor",
-    "title": "Best Free Image Compressor: PixelShrink vs Squoosh vs TinyPNG",
+    "title": "Best Free Image Compressor: How to Choose One Worth Keeping",
     "tool": "/image-compressor",
     "keyword": "best free image compressor",
-    "intro": "Choose PixelShrink for a strict KB limit, Squoosh for fine control over one photo, or TinyPNG for quick automatic compression. Here’s how to compare the results.",
+    "intro": "Compare free image compressors on quality, privacy, format support, and limits. See a JPEG quality example and choose settings for blogs, shops, or email.",
     "example": "Suppose a form requires a 600 × 600 JPEG under 100 KB. One tool returns an 82 KB image at 480 × 480. Another returns a 96 KB image at 600 × 600. Only the second file meets both rules, even though the first one saves more space.",
     "workflow": "Crop the original to a square, resize it to 600 × 600 and export as JPEG. Try a 95 KB target to leave room below the cap. If the result looks soft, try a slightly higher target and check the actual byte count before submitting."
   },
