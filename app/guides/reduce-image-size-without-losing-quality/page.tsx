@@ -104,11 +104,12 @@ export default function ReduceImageSizeGuidePage() {
           can discard detail. The free tools on this site process images privately
           in your browser.
         </p>
-        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          Ready to try it? Open <Link href="/compress-image" className="text-blue-700 hover:underline dark:text-blue-400">resize and compress image online free</Link>{" "}
-          to set pixel dimensions, keep the aspect ratio or choose an exact size, and apply a quality
-          setting or KB target in the same run.
-        </p>
+        <Link
+          href="/compress-image"
+          className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-blue-700 dark:hover:bg-blue-600"
+        >
+          Resize and compress an image
+        </Link>
       </header>
 
       <section className="mt-8 rounded-2xl border border-slate-200 p-5 dark:border-slate-700">
@@ -120,6 +121,23 @@ export default function ReduceImageSizeGuidePage() {
           <li>For an upload limit, try the <Link href="/compress-image-to-50kb" className="text-blue-700 underline dark:text-blue-400">50KB compressor</Link> or <Link href="/compress-image-to-100kb" className="text-blue-700 underline dark:text-blue-400">100KB compressor</Link>; check size, dimensions and legibility before submitting.</li>
         </ol>
         <p className="mt-3 text-sm">Need fewer pixels rather than fewer bytes? See <Link href="/guides/reduce-image-resolution" className="text-blue-700 underline dark:text-blue-400">how to reduce image resolution</Link>.</p>
+      </section>
+
+      <section aria-labelledby="worked-example" className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900">
+        <h2 id="worked-example" className="text-lg font-bold">Worked example: a photo under 100 KB at 1200 × 800</h2>
+        <p className="mt-2 text-sm leading-relaxed">
+          Suppose you have a 3000 × 2000 photo and the upload form accepts only JPG,
+          exactly 1200 × 800 pixels, under 100 KB. Here&apos;s how to check both limits
+          without stretching the photo.
+        </p>
+        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
+          <li>Open the <Link href="/compress-image" className="text-blue-700 underline dark:text-blue-400">resize and compress tool</Link> and select JPG. Enter 1200 for width and 800 for height, with Keep aspect ratio on. The original and target share the same 3:2 shape.</li>
+          <li>Enter 95 KB as the target to leave room under a strict 100 KB limit, then download the result. With custom dimensions set, the tool reports a missed target instead of silently shrinking the image further.</li>
+          <li>Check that the downloaded JPG is still 1200 × 800 and below the form’s limit (100,000 bytes if the form uses decimal KB). Compare edges and fine details. If the target isn&apos;t met, don&apos;t submit a file with fewer pixels unless the form allows it.</li>
+        </ol>
+        <p className="mt-3 text-sm leading-relaxed">
+          If your source has a different shape, use the <Link href="/crop-image" className="text-blue-700 underline dark:text-blue-400">crop tool</Link> to frame it at 3:2 first. The file size is not guaranteed; it depends on the image.
+        </p>
       </section>
 
       <section className="guide mt-8">
@@ -170,8 +188,8 @@ export default function ReduceImageSizeGuidePage() {
           Three things determine how many bytes an image costs: pixel
           dimensions, format, and compression level. A 4000 × 3000 photo
           contains twelve million pixels; displayed at 800 pixels wide on a blog,
-          roughly nine out of ten of those pixels are thrown away by the browser
-          — yet you still paid to download all of them. Cameras and phones save
+          an 800px-wide version at the same shape has just 480,000 pixels before
+          accounting for high-density screens — yet the full original may still be downloaded. Cameras and phones save
           at maximum quality by default, screenshots save as lossless PNG, and
           design tools export at 2x or 3x density. Each default is sensible in
           isolation and wasteful in combination.
