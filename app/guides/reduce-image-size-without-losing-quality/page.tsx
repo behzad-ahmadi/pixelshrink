@@ -132,8 +132,8 @@ export default function ReduceImageSizeGuidePage() {
         </p>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
           <li>Open the <Link href="/compress-image" className="text-blue-700 underline dark:text-blue-400">resize and compress tool</Link> and select JPG. Enter 1200 for width and 800 for height, with Keep aspect ratio on. The original and target share the same 3:2 shape.</li>
-          <li>Choose the 100 KB target, then download the result. With custom dimensions set, the tool reports a missed target instead of silently shrinking the image further.</li>
-          <li>Check that the downloaded JPG is actually under the limit and still 1200 × 800. Compare edges and fine details. If the target isn&apos;t met, don&apos;t submit a file with fewer pixels unless the form allows it.</li>
+          <li>Enter 95 KB as the target to leave room under a strict 100 KB limit, then download the result. With custom dimensions set, the tool reports a missed target instead of silently shrinking the image further.</li>
+          <li>Check that the downloaded JPG is still 1200 × 800 and below the form’s limit (100,000 bytes if the form uses decimal KB). Compare edges and fine details. If the target isn&apos;t met, don&apos;t submit a file with fewer pixels unless the form allows it.</li>
         </ol>
         <p className="mt-3 text-sm leading-relaxed">
           If your source has a different shape, use the <Link href="/crop-image" className="text-blue-700 underline dark:text-blue-400">crop tool</Link> to frame it at 3:2 first. The file size is not guaranteed; it depends on the image.
