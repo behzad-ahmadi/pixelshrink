@@ -1,4 +1,5 @@
 import ArticleAccordion from "@/components/ArticleAccordion";
+import CompressionPhotoComparison from "@/components/CompressionPhotoComparison";
 import FirstFoldPromo from "@/components/FirstFoldPromo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -138,6 +139,7 @@ export default function ReduceImageSizeGuidePage() {
         <p className="mt-3 text-sm leading-relaxed">
           If your source has a different shape, use the <Link href="/crop-image" className="text-blue-700 underline dark:text-blue-400">crop tool</Link> to frame it at 3:2 first. The file size is not guaranteed; it depends on the image.
         </p>
+        <CompressionPhotoComparison />
       </section>
 
       <section className="guide mt-8">
