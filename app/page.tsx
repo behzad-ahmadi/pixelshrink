@@ -12,9 +12,9 @@ import {
 } from '@/lib/site'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Free Image Tools — Compress, Resize, Convert',
+  title: 'Free Image Compressor, Resizer & Converter Online',
   description:
-    'Free image tools that never upload your files. Compress, resize, crop & convert JPG, PNG, WebP in your browser.',
+    'Free image compressor, resizer, cropper and converter for JPG, PNG and WebP. Batch tools run privately in your browser — no uploads, no signup.',
   path: '/',
 })
 
@@ -37,7 +37,7 @@ const HOME_FAQS = [
   {
     question: 'Will compressing ruin my photo quality?',
     answer:
-      'Not if you stay in the sweet spot: JPEG or WebP at 80–90% quality looks identical to the original at normal viewing distance while cutting 50–70% of the bytes. Start at 85% and compare at full zoom.',
+      'Start around 80–85% quality for JPEG or WebP photos, then compare the result with the original at its intended display size. Savings and visible loss depend on the source image, format and encoder, so check faces and small text before downloading.',
   },
   {
     question: 'Which format should I use: JPG, PNG, or WebP?',
@@ -53,7 +53,8 @@ const HOME_JSON_LD = {
   url: canonical('/'),
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Any',
-  offers: { '@type': 'Offer', price: '0' },
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   description:
     'Free in-browser image tools: compress, resize, crop and convert JPG, PNG, and WebP with no uploads and no account.',
 }
@@ -93,7 +94,7 @@ export default function HomePage() {
         <div className='mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-16'>
           <header className='mx-auto max-w-3xl text-center'>
             <h1 className='text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-100'>
-              Free image tools that never upload your files
+              Compress, resize and convert images — without uploading them
             </h1>
             <p className='mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300'>
               {TAGLINE} Compress, resize, crop, and convert JPG, PNG, and WebP
@@ -204,6 +205,32 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Guides — internal links to the editorial cluster */}
+      <section aria-labelledby='guides-heading' className='w-full bg-white dark:bg-slate-900'>
+        <div className='mx-auto w-full max-w-6xl px-4 py-12 sm:px-6'>
+          <h2 id='guides-heading' className='text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100'>
+            Image compression guides
+          </h2>
+          <div className='mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+            {[
+              { href: '/guides/reduce-image-size-without-losing-quality', title: 'Reduce image size without losing quality', text: 'Format, quality, dimensions and KB targets in one workflow.' },
+              { href: '/guides/best-free-image-compressor', title: 'Best free image compressor: how to choose', text: 'Quality, privacy, formats and limits compared, with a measured example.' },
+              { href: '/guides/image-compression-quality-settings', title: 'Compression quality settings explained', text: 'Quality slider vs KB target, and what to check at full size.' },
+              { href: '/guides/choose-image-format', title: 'JPG vs PNG vs WebP', text: 'Pick the right format for photos, transparency and websites.' },
+            ].map(g => (
+              <Link key={g.href} href={g.href} className='group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-blue-300 hover:shadow dark:bg-slate-900 dark:border-slate-700 dark:hover:border-blue-600'>
+                <p className='font-semibold text-slate-900 group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400'>{g.title}</p>
+                <p className='mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300'>{g.text}</p>
+                <p className='mt-3 text-sm font-medium text-blue-700 dark:text-blue-400'>Read guide →</p>
+              </Link>
+            ))}
+          </div>
+          <p className='mt-4 text-sm'>
+            <Link href='/guides' className='font-medium text-blue-700 hover:underline dark:text-blue-400'>Browse all image guides</Link>
+          </p>
         </div>
       </section>
 

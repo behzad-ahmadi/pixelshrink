@@ -7,7 +7,7 @@ import { CONVERT_PAIRS, TOOLS, buildMetadata, canonical } from "@/lib/site";
 export const metadata: Metadata = buildMetadata({
   title: "PNG to JPG Converter — Shrink Screenshots Free",
   description:
-    "Convert PNG to JPG free in your browser. Shrink screenshots up to 80% with a quality slider. Private — no uploads.",
+    "Convert PNG to JPG free in your browser to shrink photographic PNG files. Quality slider, transparency flattened to white, private — no uploads.",
   path: "/convert/png-to-jpg",
 });
 
@@ -51,7 +51,8 @@ const JSON_LD = {
   url: canonical("/convert/png-to-jpg"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Free in-browser PNG to JPG converter. Shrink screenshots up to 80% with a quality slider — private, no uploads.",
 };

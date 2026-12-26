@@ -53,7 +53,8 @@ const JSON_LD = {
   url: canonical("/compress-image-to-50kb"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Free in-browser image compressor with a 50KB target for photos, ID images, and signatures.",
 };

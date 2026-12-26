@@ -53,7 +53,8 @@ const JSON_LD = {
   url: canonical("/resize-image"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Free in-browser image resizer with aspect-ratio lock and presets for Instagram, YouTube, LinkedIn, and passport photos.",
 };

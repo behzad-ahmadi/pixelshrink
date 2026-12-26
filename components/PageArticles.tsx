@@ -1,21 +1,61 @@
 import Link from "next/link";
-import ArticleAccordion from "@/components/ArticleAccordion";
 import { GUIDES } from "@/lib/guides";
-import { ARTICLE_NOTES } from "@/lib/article-notes";
 
-/** Add another guide with the same tool path to extend a page's reading list. */
+/**
+ * Related-guide links for a tool page. Link cards only: the full article
+ * lives on the standalone guide so tool pages do not duplicate guide copy
+ * and compete with it for the same queries.
+ */
 export default function PageArticles({ path }: { path: string }) {
   const guides = GUIDES.filter((guide) => guide.tool === path);
   if (!guides.length) return null;
-  return <section aria-label="Articles and practical advice" className="mt-10 space-y-3">
-    <h2 className="text-xl font-bold">Articles and practical advice</h2>
-    <p className="text-sm text-slate-600 dark:text-slate-300">Open a topic when you need a little more guidance.</p>
-    {guides.map((guide) => <ArticleAccordion key={guide.slug} title={guide.title} id={`article-${guide.slug}`}>
-      <p>{guide.intro}</p>
-      <h3>A situation you might recognize</h3><p>{guide.example}</p>
-      <h3>What to do next</h3><p>{guide.workflow}</p>
-      {ARTICLE_NOTES[guide.tool]?.map((section) => <section key={section.title}><h3>{section.title}</h3>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}
-      <p><Link href={`/guides/${guide.slug}`}>Read the standalone guide</Link> or <Link href="/guides">explore all image guides</Link>.</p>
-    </ArticleAccordion>)}
-  </section>;
+  return (
+    <section aria-label="Related guides" className="mt-12">
+      <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        Related guides
+      </h2>
+      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+        {guides.map((guide) => (
+          <li
+            key={guide.slug}
+            className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900"
+          >
+            <p className="font-semibold text-slate-900 dark:text-slate-100">
+              <Link
+                href={`/guides/${guide.slug}`}
+                className="hover:text-blue-700 hover:underline dark:hover:text-blue-300"
+              >
+                {guide.title}
+              </Link>
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {guide.description}
+            </p>
+          </li>
+        ))}
+        <li className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+          <p className="font-semibold text-slate-900 dark:text-slate-100">
+            <Link
+              href="/guides/reduce-image-size-without-losing-quality"
+              className="hover:text-blue-700 hover:underline dark:hover:text-blue-300"
+            >
+              How to reduce image size without losing quality
+            </Link>
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            The full workflow: format, quality settings, dimensions and exact
+            KB targets for upload forms.
+          </p>
+        </li>
+      </ul>
+      <p className="mt-4 text-sm">
+        <Link
+          href="/guides"
+          className="font-medium text-blue-700 hover:underline dark:text-blue-400"
+        >
+          Browse all image guides
+        </Link>
+      </p>
+    </section>
+  );
 }

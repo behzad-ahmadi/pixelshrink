@@ -18,7 +18,22 @@ export default function RelatedTools({
   heading = "Related tools",
 }: RelatedToolsProps) {
   const all = [...TOOLS, ...CONVERT_PAIRS];
-  const items = all.filter((t) => t.href !== excludeHref).slice(0, limit);
+  // Rank by topical affinity so KB-target pages surface sibling targets and
+  // convert pages surface sibling converters instead of the first tools.
+  const affinity = (href: string): number => {
+    if (!excludeHref) return 0;
+    const group = (h: string) =>
+      h.startsWith("/convert/") || h === "/convert-image"
+        ? "convert"
+        : /kb$/.test(h) || h === "/image-compressor"
+          ? "compress"
+          : "edit";
+    return group(href) === group(excludeHref) ? 0 : 1;
+  };
+  const items = all
+    .filter((t) => t.href !== excludeHref)
+    .sort((a, b) => affinity(a.href) - affinity(b.href))
+    .slice(0, limit);
   if (items.length === 0) return null;
 
   return (

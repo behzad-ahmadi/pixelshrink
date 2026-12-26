@@ -7,7 +7,7 @@ import ToolShell from '@/components/ToolShell'
 import { buildMetadata, canonical } from '@/lib/site'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Resize and Compress Image Online Free',
+  title: 'Resize & Compress Image Online — Pixels + KB Target',
   description:
     'Set custom width and height, preserve aspect ratio, and compress JPG, PNG & WebP online for free. Choose quality or KB targets. No signup or uploads.',
   path: '/compress-image',
@@ -68,7 +68,8 @@ const JSON_LD = {
   url: canonical('/compress-image'),
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Any',
-  offers: { '@type': 'Offer', price: '0' },
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   description:
     'Resize JPG, PNG, and WebP images with custom pixel dimensions and aspect-ratio control, then compress with quality settings or a KB target in one browser-based workflow. Free, no signup or image uploads.',
 }
@@ -80,7 +81,7 @@ export default function CompressImagePage() {
         <Breadcrumbs items={[{ label: 'Resize and Compress Image' }]} />
       </div>
       <ToolShell
-        title='Resize and Compress Images for Free'
+        title='Resize and Compress Image Online'
         intro='Set your image width and height, keep the aspect ratio or choose exact dimensions, then compress JPG, PNG, and WebP files in one step. Free, with no signup, watermark, or image uploads.'
         relatedExclude='/compress-image'
         guide={

@@ -7,7 +7,7 @@ import { CONVERT_PAIRS, TOOLS, buildMetadata, canonical } from "@/lib/site";
 export const metadata: Metadata = buildMetadata({
   title: "JPG to WebP Converter — Modernize Photos Free",
   description:
-    "Convert JPG to WebP free in your browser. Cut photo size 25–35% for faster sites. Private canvas encoding, no uploads.",
+    "Convert JPG to WebP free in your browser for lighter website photos. Compare the real file size, keep quality control, and download privately — no uploads.",
   path: "/convert/jpg-to-webp",
 });
 
@@ -51,7 +51,8 @@ const JSON_LD = {
   url: canonical("/convert/jpg-to-webp"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Free in-browser JPG to WebP converter. Cut photo size 25–35% for faster sites with private canvas encoding.",
 };

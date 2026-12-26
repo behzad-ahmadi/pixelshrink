@@ -51,7 +51,8 @@ const JSON_LD = {
   url: canonical("/convert/heic-to-jpg"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Free in-browser HEIC to JPG converter for iPhone photos. Private on-device decoding, no uploads.",
 };

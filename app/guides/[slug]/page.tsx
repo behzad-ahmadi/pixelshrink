@@ -1,12 +1,11 @@
 import BestFreeImageCompressorArticle from "@/components/BestFreeImageCompressorArticle";
 import { ARTICLE_NOTES } from "@/lib/article-notes";
-import ArticleAccordion from "@/components/ArticleAccordion";
 import FirstFoldPromo from "@/components/FirstFoldPromo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/guides";
-import { buildMetadata } from "@/lib/site";
+import { BRAND, SITE_URL, buildMetadata, canonical } from "@/lib/site";
 
 export function generateStaticParams() {
   return GUIDES.map(({ slug }) => ({ slug }));
@@ -16,20 +15,37 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = GUIDES.find((item) => item.slug === slug);
   if (!guide) notFound();
-  return buildMetadata({ title: guide.title, description: guide.intro, path: `/guides/${slug}` });
+  return buildMetadata({ title: guide.title, description: guide.description, path: `/guides/${slug}` });
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const guide = GUIDES.find((item) => item.slug === slug);
   if (!guide) notFound();
+  const related = [
+    ...GUIDES.filter((item) => item.slug !== slug && item.tool === guide.tool),
+    ...GUIDES.filter((item) => item.slug !== slug && item.tool !== guide.tool),
+  ].slice(0, 4);
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.description,
+    inLanguage: "en",
+    dateModified: "2026-12-26",
+    mainEntityOfPage: canonical(`/guides/${slug}`),
+    author: { "@type": "Organization", name: BRAND, url: SITE_URL },
+    publisher: { "@type": "Organization", name: BRAND, url: SITE_URL, logo: { "@type": "ImageObject", url: canonical("/icon.png") } },
+  };
   return <article className="guide mx-auto max-w-3xl px-4 py-12">
     <Breadcrumbs items={[{ label: "Guides", href: "/guides" }, { label: guide.title }]} />
+    {slug !== "best-free-image-compressor" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />}
     <h1>{guide.title}</h1>
     {slug === "best-free-image-compressor" ? (
-      <BestFreeImageCompressorArticle title={guide.title} description={guide.intro} />
+      <BestFreeImageCompressorArticle title={guide.title} description={guide.description} />
     ) : <>
     <p>{guide.intro}</p>
+    <p><Link href={guide.tool}>Open the matching free tool — it runs in your browser, no uploads</Link></p>
     {slug === "reduce-image-resolution" && <section>
       <h2>Pixels, file size and print resolution</h2>
       <p>Width and height describe the pixel grid. KB or MB describe the encoded file size. DPI or PPI describes how those pixels map to a physical print size; changing a print-density label alone does not add image detail. Check whether your destination specifies pixels, a file-size limit, or a print size.</p>
@@ -44,12 +60,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <h2>Can you reduce resolution without losing quality?</h2>
       <p>Downscaling permanently discards pixels, but the difference may be hard to see at the intended display size. Compare the original and the result at that size, and inspect important text and faces. Keep the full-resolution original for printing, future crops or larger displays.</p>
     </section>}
-    <ArticleAccordion title="Practical example and workflow"><h2>Practical example</h2><p>{guide.example}</p>
+    <section><h2>Practical example</h2><p>{guide.example}</p>
     <h2>Workflow and checks</h2><p>{guide.workflow}</p>
     <p><Link href={guide.tool}>Open the matching image tool</Link></p>
     <h2>Before submitting your image</h2><p>Open the downloaded file and confirm its format, dimensions and byte size. Inspect small text and edges at full size. Keep the original so another export does not require recompressing a lossy copy.</p>
-    {ARTICLE_NOTES[guide.tool]?.map((section) => <section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}</ArticleAccordion>
-    <h2>Related guides</h2><ul>{GUIDES.filter((item) => item.slug !== slug && item.tool.includes("convert") === guide.tool.includes("convert")).map((item) => <li key={item.slug}><Link href={`/guides/${item.slug}`}>{item.title}</Link></li>)}</ul>
+    {ARTICLE_NOTES[guide.tool]?.map((section) => <section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}</section>
+    <h2>Related guides</h2><ul>
+      <li><Link href="/guides/reduce-image-size-without-losing-quality">How to reduce image size without losing quality</Link></li>
+      {related.map((item) => <li key={item.slug}><Link href={`/guides/${item.slug}`}>{item.title}</Link></li>)}
+    </ul>
     {["jpg-to-webp-for-websites", "choose-image-format", "image-compression-quality-settings"].includes(slug) && <FirstFoldPromo />}
     </>}
   </article>;

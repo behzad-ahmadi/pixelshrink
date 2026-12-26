@@ -138,9 +138,10 @@ export function buildMetadata({
       url,
       siteName: BRAND,
       type: 'website',
+      locale: 'en_US',
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: `${title} | ${BRAND}`,
       description,
     },

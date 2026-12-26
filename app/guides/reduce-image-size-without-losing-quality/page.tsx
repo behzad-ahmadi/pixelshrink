@@ -1,17 +1,34 @@
-import ArticleAccordion from "@/components/ArticleAccordion";
 import CompressionPhotoComparison from "@/components/CompressionPhotoComparison";
 import FirstFoldPromo from "@/components/FirstFoldPromo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, Faq } from "@/components/page-bits";
-import { BRAND, buildMetadata } from "@/lib/site";
+import { BRAND, SITE_URL, buildMetadata, canonical } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Reduce Image Size Without Losing Quality (Guide)",
+  title: "How to Reduce Image Size Without Losing Quality",
   description:
-    "Learn how to reduce photo file size while preserving visible quality. Compare formats, resize dimensions, and meet upload limits with free private tools.",
+    "Reduce a photo's file size without visible quality loss: choose JPG, PNG or WebP, resize dimensions, and hit KB upload limits. Free, private, no uploads.",
   path: "/guides/reduce-image-size-without-losing-quality",
 });
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "How to reduce image size without losing quality",
+  description:
+    "Reduce a photo's file size without visible quality loss: choose JPG, PNG or WebP, resize dimensions, and hit KB upload limits. Free, private, no uploads.",
+  inLanguage: "en",
+  dateModified: "2026-12-26",
+  mainEntityOfPage: canonical("/guides/reduce-image-size-without-losing-quality"),
+  author: { "@type": "Organization", name: BRAND, url: SITE_URL },
+  publisher: {
+    "@type": "Organization",
+    name: BRAND,
+    url: SITE_URL,
+    logo: { "@type": "ImageObject", url: canonical("/icon.png") },
+  },
+};
 
 const HOW_TO_JSON_LD = {
   "@context": "https://schema.org",
@@ -92,7 +109,7 @@ export default function ReduceImageSizeGuidePage() {
       />
       <header className="mt-4">
         <p className="text-sm font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400">
-          Guide · 10-minute read
+          Guide · Updated December 26, 2026
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
           How to reduce image size without losing quality
@@ -184,7 +201,7 @@ export default function ReduceImageSizeGuidePage() {
         </ol>
       </nav>
 
-      <div className="mt-6"><ArticleAccordion title="Read the complete image compression guide"><article className="guide mt-4">
+      <article className="guide mt-10">
         <h2 id="why-files-are-big">1. Why image files are bigger than they need to be</h2>
         <p>
           Three things determine how many bytes an image costs: pixel
@@ -345,7 +362,7 @@ export default function ReduceImageSizeGuidePage() {
           general case, or jump straight to the exact-KB page your form
           demands. Smaller images, same visible quality, five minutes of work.
         </p>
-      </article></ArticleAccordion></div>
+      </article>
 
       <aside aria-label="Try the tools" className="mt-10 rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6 dark:bg-blue-950 dark:border-blue-800">
         <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Try it now — free, private, no signup</h2>
@@ -353,12 +370,18 @@ export default function ReduceImageSizeGuidePage() {
           <li><Link href="/compress-image" className="font-medium text-blue-700 hover:underline dark:text-blue-400">resize and compress image online free</Link></li>
           <li><Link href="/resize-image" className="font-medium text-blue-700 hover:underline dark:text-blue-400">Resize Image — dimensions &amp; presets →</Link></li>
           <li><Link href="/convert-image" className="font-medium text-blue-700 hover:underline dark:text-blue-400">Convert Image — JPG, PNG &amp; WebP →</Link></li>
+          <li><Link href="/guides/image-compression-quality-settings" className="font-medium text-blue-700 hover:underline dark:text-blue-400">Image compression quality settings explained →</Link></li>
+          <li><Link href="/guides/best-free-image-compressor" className="font-medium text-blue-700 hover:underline dark:text-blue-400">How to choose a free image compressor →</Link></li>
         </ul>
       </aside>
 
       <Faq items={GUIDE_FAQS} />
       <FirstFoldPromo />
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_JSON_LD) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(HOW_TO_JSON_LD) }}

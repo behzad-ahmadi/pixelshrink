@@ -52,7 +52,8 @@ const JSON_LD = {
   url: canonical("/convert-image"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Free in-browser image converter between JPG, PNG, WebP, and HEIC. No uploads, no watermarks, batch up to 10 files with ZIP download.",
 };

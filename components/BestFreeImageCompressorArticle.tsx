@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BRAND, SITE_URL, canonical } from "@/lib/site";
 
@@ -9,8 +10,10 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
     description,
     inLanguage: "en",
     image: [canonical("/free-image-compressor.webp")],
+    dateModified: "2026-12-26",
     mainEntityOfPage: canonical("/guides/best-free-image-compressor"),
-    publisher: { "@type": "Organization", name: BRAND, url: SITE_URL },
+    author: { "@type": "Organization", name: BRAND, url: SITE_URL },
+    publisher: { "@type": "Organization", name: BRAND, url: SITE_URL, logo: { "@type": "ImageObject", url: canonical("/icon.png") } },
   };
 
   return (
@@ -19,7 +22,7 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
       <p>{"The best free image compressor is the one that cuts a file down to the size your page actually needs, keeps the picture sharp at the width it will be displayed, and does it without a watermark, a daily quota, or a quiet upload of your photos to a server you cannot see. Quality and file handling come before speed and extra features."}</p>
       <p>{"Four tests separate a compressor worth keeping from one that costs you more time than it saves. They are quick to run and they do not depend on which tool you happen to open first."}</p>
       <figure className="my-6">
-        <img src="/free-image-compressor.webp" width="2048" height="1152" alt="A laptop screen showing an image compressor with an original coastal photo beside its compressed version." className="w-full rounded-lg" loading="eager" decoding="sync" />
+        <Image src="/free-image-compressor.webp" width={2048} height={1152} alt="A laptop screen showing an image compressor with an original coastal photo beside its compressed version." className="w-full rounded-lg" sizes="(max-width: 768px) 100vw, 768px" priority />
       </figure>
       <aside className="my-6 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900">
         <Link href="/image-compressor" className="inline-flex rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white! no-underline! hover:bg-blue-800">
@@ -45,7 +48,7 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
       <h2>{"Why a smaller file is not automatically a better file"}</h2>
       <p>{"A file shrinks for one of two reasons: the compressor threw detail away, or it packed the same detail more efficiently. The first is lossy compression and it can show damage. The second is lossless and it cannot, but it saves less. Neither is better on its own; the content decides."}</p>
       <p>{"Photographs tolerate lossy compression well because they already contain soft gradients and natural noise. Screenshots, tables and line art do not: sharp edges are exactly what lossy encoding handles worst. Logos sit in between, and usually belong in SVG or PNG so they stay crisp at any size."}</p>
-      <p>{"A useful comparison keeps pixel dimensions constant while lowering quality, so any change you see comes from compression rather than resizing. For a smaller display, resize the original to the width you need, then adjust JPEG quality and inspect the result."}</p>
+      <p>A useful comparison keeps pixel dimensions constant while lowering quality, so any change you see comes from compression rather than resizing. For a smaller display, <Link href="/compress-image">resize and compress the original</Link> to the width you need, then adjust JPEG quality and inspect the result. The <Link href="/guides/reduce-image-size-without-losing-quality">image-size reduction guide</Link> walks through the full workflow.</p>
       <h2>{"Compressing in the browser without uploading your photos"}</h2>
       <p>{"The safety question hinges on whether the file leaves your device. Tools that run the encoder inside the browser never transmit the image, so there is nothing to store or leak. Tools that post the image to a server hold it on hardware you do not control, at least during processing, sometimes longer."}</p>
       <p>{"Both models can be legitimate. What is not acceptable is a tool that does the second while implying the first. Two checks settle it without reading marketing lines."}</p>
@@ -56,7 +59,7 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
       <p>{"No outside party can certify a compressor as secure for you. You can verify where the work happens and read the retention clause before sending anything private, which is exactly what a browser-based online image compressor lets you test in under a minute."}</p>
       <h2>{"Matching the tool to the job: blogs, shops and email"}</h2>
       <p>{"The right output size follows the destination, not the original file. A blog image needs to look sharp inside the article column, a product photo needs enough pixels for zoom, and an email attachment needs to arrive without bouncing or burning through someone's data plan. Same photo, three different exports."}</p>
-      <p>{"The table below gives practical starting points for each case. Treat them as budgets to aim at, then adjust once you see the image in place. [budgets]"}</p>
+      <p>{"The table below gives practical starting points for each case. Treat them as budgets to aim at, then adjust once you see the image in place."}</p>
       <div className="overflow-x-auto" role="region" aria-label="Suggested image sizes" tabIndex={0}>
         <table>
           <thead><tr><th scope="col">Use case</th><th scope="col">Starting width</th><th scope="col">File size budget</th></tr></thead>
@@ -84,7 +87,7 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
       <h2>{"A two-minute check before you upload any image"}</h2>
       <p>{"Running the same five steps every time removes most of the guesswork. The order matters, because each step narrows what the next one has to do."}</p>
       <ol>
-        <li>{"Pick the format. Photo goes to WebP or JPEG, screenshot and text to PNG or lossless WebP, logo and icon to SVG."}</li>
+        <li>Pick the format. Photo goes to WebP or JPEG, screenshot and text to PNG or lossless WebP, logo and icon to SVG. See <Link href="/guides/choose-image-format">JPG vs PNG vs WebP</Link> if you are unsure.</li>
         <li>{"Cap the dimensions. Set the width to the largest size the layout will show, doubled if high-density screens matter."}</li>
         <li>{"Set the quality. Start around 80 for photos, then drop in steps of five or ten and compare."}</li>
         <li>{"Inspect at 100%. Check text edges, gradients and skin tones, and look at the result on a phone screen as well."}</li>
@@ -97,7 +100,7 @@ export default function BestFreeImageCompressorArticle({ title, description }: {
       <h3>{"Is it safe to compress personal photos with a free online tool?"}</h3>
       <p>{"It depends on where the file is processed. A tool that encodes in your browser never uploads the image. A tool that uploads it stores it on a server, at least briefly. Read the retention clause, check whether uploads train models, and test whether the page works offline."}</p>
       <h3>{"Which format should I use: WebP, AVIF, JPEG or PNG?"}</h3>
-      <p>{"Use WebP for photographs on the web, AVIF for the smallest file with a fallback, JPEG for maximum compatibility, and PNG for screenshots, text and flat graphics. SVG suits logos and icons that must stay sharp at any size."}</p>
+      <p>{"Use WebP for photographs on the web, JPEG for maximum compatibility, and PNG for screenshots, text and flat graphics. AVIF can produce smaller files in supporting workflows, but check browser and publishing-system support and keep a fallback. SVG suits logos and icons that must stay sharp at any size."}</p>
       <h3>{"What file size should I aim for on a blog post or product photo?"}</h3>
       <p>{"A blog image around 1200 px wide usually lands under 200 KB, and a product photo at 1600–2000 px under 300 KB. What matters is that the image looks sharp at its displayed width."}</p>
       <h3>{"Can I compress the same photo more than once?"}</h3>
