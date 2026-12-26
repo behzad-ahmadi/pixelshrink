@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
+  async redirects() {
+    return [
+      {
+        source: "/guides/best-free-image-compressor-2026",
+        destination: "/guides/best-free-image-compressor",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
