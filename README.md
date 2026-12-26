@@ -32,3 +32,7 @@ Open http://localhost:3000.
 ## About
 
 PixelShrink is built by [FirstFold](https://www.firstfold.dev/), the studio of Behzad Haji Ahmadi.
+
+## License
+
+[MIT](LICENSE)
