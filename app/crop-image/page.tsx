@@ -53,7 +53,8 @@ const JSON_LD = {
   url: canonical("/crop-image"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Free in-browser image cropper with 1:1, 4:3, 3:2, 16:9 and free aspect modes plus live canvas preview.",
 };

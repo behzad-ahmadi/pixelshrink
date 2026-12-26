@@ -52,7 +52,8 @@ const JSON_LD = {
   url: canonical("/compress-image-to-20kb"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Free in-browser tool that forces any image under an exact 20KB budget using quality binary search plus dimension scaling.",
 };

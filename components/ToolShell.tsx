@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import PageArticles from "@/components/PageArticles";
-import ArticleAccordion from "@/components/ArticleAccordion";
 import RelatedTools from "@/components/RelatedTools";
 
 export interface ToolShellProps {
@@ -47,7 +46,9 @@ export default function ToolShell({
       </section>
 
       {guide && (
-        <div className="mt-8"><ArticleAccordion title="How to use this tool">{guide}</ArticleAccordion></div>
+        <section aria-label="How to use this tool" className="guide mt-12">
+          {guide}
+        </section>
       )}
 
       {faq && <div className="mt-12">{faq}</div>}

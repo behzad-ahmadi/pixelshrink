@@ -34,7 +34,7 @@ export default function SiteFooter() {
         <nav aria-label="Tools">
           <p className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Tools</p>
           <ul className="mt-3 grid gap-2 text-sm">
-            {[...TOOLS.slice(0, 5), ...CONVERT_PAIRS].map((tool) => (
+            {[...TOOLS, ...CONVERT_PAIRS].map((tool) => (
               <li key={tool.href}>
                 <Link href={tool.href} className="text-slate-600 hover:text-blue-700 hover:underline dark:text-slate-300 dark:hover:text-blue-300">
                   {tool.label}
@@ -45,8 +45,23 @@ export default function SiteFooter() {
         </nav>
 
         <nav aria-label="Legal">
-          <p className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Legal</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Resources</p>
           <ul className="mt-3 grid gap-2 text-sm">
+            <li>
+              <Link href="/guides" className="text-slate-600 hover:text-blue-700 hover:underline dark:text-slate-300 dark:hover:text-blue-300">
+                Image Guides
+              </Link>
+            </li>
+            <li>
+              <Link href="/guides/reduce-image-size-without-losing-quality" className="text-slate-600 hover:text-blue-700 hover:underline dark:text-slate-300 dark:hover:text-blue-300">
+                Reduce Image Size Without Losing Quality
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className="text-slate-600 hover:text-blue-700 hover:underline dark:text-slate-300 dark:hover:text-blue-300">
+                About
+              </Link>
+            </li>
             <li>
               <Link href="/privacy" className="text-slate-600 hover:text-blue-700 hover:underline dark:text-slate-300 dark:hover:text-blue-300">
                 Privacy Policy

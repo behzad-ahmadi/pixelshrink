@@ -7,9 +7,9 @@ import ToolShell from "@/components/ToolShell";
 import { buildMetadata, canonical } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Compress Image — Shrink JPG, PNG & WebP Online",
+  title: "Free Image Compressor Online — JPG, PNG & WebP",
   description:
-    "Free online image compressor for JPG, PNG & WebP. Adjust quality or choose a KB target, compare file sizes, and download privately with no signup.",
+    "Free image compressor for JPG, PNG and WebP: quality slider or KB target, batch up to 10 files with ZIP download. Private in-browser processing, no uploads.",
   path: "/image-compressor",
 });
 
@@ -48,7 +48,8 @@ const JSON_LD = {
   url: canonical("/image-compressor"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description: "Free browser-based image compression with a quality slider, KB targets, batch processing, and ZIP downloads for JPG, PNG, and WebP.",
 };
 
@@ -59,7 +60,7 @@ export default function ImageCompressorPage() {
         <Breadcrumbs items={[{ label: "Compress Image" }]} />
       </div>
       <ToolShell
-        title="Compress Image Online"
+        title="Free Image Compressor Online"
         intro="Shrink JPG, PNG, and WebP files with a quality slider or a KB target. Compare before and after sizes, then download individual images or a batch ZIP. Free, private, and entirely in your browser."
         relatedExclude="/image-compressor"
         guide={

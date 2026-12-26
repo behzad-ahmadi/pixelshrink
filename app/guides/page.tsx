@@ -4,14 +4,13 @@ import Link from "next/link";
 import { GUIDES } from "@/lib/guides";
 import { buildMetadata } from "@/lib/site";
 
-export const metadata = buildMetadata({ title: "Image editing guides", description: "Learn image compression, resizing, cropping and format conversion with practical examples and upload checks.", path: "/guides" });
+export const metadata = buildMetadata({ title: "Image Compression & Editing Guides", description: "Practical guides to compress, resize, crop and convert images: quality settings, KB upload limits, aspect ratios and JPG, PNG and WebP formats.", path: "/guides" });
 
 export default function GuidesPage() {
   return <div className="guide mx-auto max-w-4xl px-4 py-12">
     <Breadcrumbs items={[{ label: "Guides" }]} />
-    <h1>Image editing guides</h1>
-    <p>Choose a workflow for your image format, pixel dimensions or upload limit.</p>
-    <p><Link href="/guides/reduce-image-size-without-losing-quality">Reduce image size without visible quality loss</Link></p>
+    <h1>Image compression and editing guides</h1>
+    <p>Choose a workflow for your image format, pixel dimensions or upload limit. Start with the <Link href="/guides/reduce-image-size-without-losing-quality">guide to reducing image size without losing quality</Link>, or compare tools in <Link href="/guides/best-free-image-compressor">how to choose a free image compressor</Link>.</p>
     <div className="grid gap-4">
       <ArticleAccordion title="Where should you start with an image that will not upload?" id="image-upload-troubleshooting">
         <p>An error that says &ldquo;file too large&rdquo; usually points to bytes, while a request for width and height points to pixels. Check both before editing.</p>
@@ -24,11 +23,16 @@ export default function GuidesPage() {
         </ul>
         <p>Keep the original and check the downloaded copy before you submit it. You do not need to use every tool for every picture.</p>
       </ArticleAccordion>
-    {GUIDES.map((guide) => <ArticleAccordion key={guide.slug} title={guide.title} id={guide.slug}>
-      <p><Link href={`/guides/${guide.slug}`}>Read: {guide.title}</Link></p><p>{guide.intro}</p>
-      <p><Link href={guide.tool}>Try the matching image tool</Link></p>
-      <p>Next: <Link href="#resize-image-without-stretching">check pixel dimensions</Link>, <Link href="#choose-image-format">choose a compatible format</Link>, or <Link href="#image-compression-quality-settings">adjust compression quality</Link>.</p>
-    </ArticleAccordion>)}
+    <h2>All guides</h2>
+    <ul className="grid gap-4 sm:grid-cols-2">
+      {GUIDES.map((guide) => (
+        <li key={guide.slug} className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+          <p className="font-semibold"><Link href={`/guides/${guide.slug}`}>{guide.title}</Link></p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{guide.description}</p>
+          <p className="mt-3 text-sm"><Link href={guide.tool}>Try the matching image tool</Link></p>
+        </li>
+      ))}
+    </ul>
     </div>
   </div>;
 }

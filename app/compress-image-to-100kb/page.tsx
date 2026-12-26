@@ -52,7 +52,8 @@ const JSON_LD = {
   url: canonical("/compress-image-to-100kb"),
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0" },
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
     "Free in-browser tool that fits any image under an exact 100KB budget for marketplaces, classifieds, and CMS uploads.",
 };
