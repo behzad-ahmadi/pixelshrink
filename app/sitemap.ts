@@ -24,6 +24,7 @@ const LEGAL_PATHS: Array<{ path: string; priority: number }> = [
  * with Cache Components enabled.
  */
 const SEO_UPDATE = new Date("2026-12-26T00:00:00Z"); // Search Console fixes: visible guide/tool content, metadata, schema, internal links
+const AVIF_UPDATE = new Date("2026-12-31T00:00:00Z"); // AVIF to JPG converter page added
 const LEGAL_UPDATE = new Date("2026-11-08T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -42,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...CONVERT_PAIRS.map((pair) => ({
       url: `${SITE_URL}${pair.href}`,
-      lastModified: SEO_UPDATE,
+      lastModified: pair.href === "/convert/avif-to-jpg" ? AVIF_UPDATE : SEO_UPDATE,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),

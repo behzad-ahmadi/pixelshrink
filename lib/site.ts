@@ -91,6 +91,12 @@ export const CONVERT_PAIRS: ToolLink[] = [
     description: 'Convert heavy PNG screenshots and exports into small JPEGs.',
   },
   {
+    href: '/convert/avif-to-jpg',
+    label: 'AVIF to JPG',
+    short: 'AVIF→JPG',
+    description: 'Convert AVIF images into universally compatible JPEG files.',
+  },
+  {
     href: '/convert/jpg-to-webp',
     label: 'JPG to WebP',
     short: 'JPG→WebP',
